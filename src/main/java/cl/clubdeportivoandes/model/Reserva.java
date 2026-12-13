@@ -74,6 +74,14 @@ public abstract class Reserva implements Cobrable {
     @Override
     public abstract double calcularCosto();
 
+    public double calcularCosto(double descuentoPorcentaje) throws ValidacionReservaException {
+        if (descuentoPorcentaje < 0 || descuentoPorcentaje > 100) {
+            throw new ValidacionReservaException("El descuento debe estar entre 0% y 100%.");
+        }
+        double base = calcularCosto();
+        return base - (base * (descuentoPorcentaje / 100.0));
+    }
+
     public abstract String getTipo();
 
     @Override
