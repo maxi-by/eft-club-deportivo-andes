@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.clubdeportivoandes.controller.ReservaController">
+    <top>
+        <VBox spacing="4.0" style="-fx-padding: 12 16 8 16;">
+            <Label text="Club Deportivo Andes - Gestión de Reservas"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblResumenCobro" text="Total recaudado: $0"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0" style="-fx-padding: 8 16 12 16;">
+            <GridPane hgap="10.0" vgap="8.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="130.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: RES-0001"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Tipo reserva:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbTipoReserva" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="RUT socio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRutSocio" promptText="Ej: 12345678-9"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre socio:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombreSocio" promptText="Nombre completo"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Teléfono (9 dig.):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefonoSocio" promptText="Ej: 987654321"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Duración (hrs):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtDuracionHoras" promptText="1 a 8"
+                           GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre cancha:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombreCancha" promptText="Ej: Cancha Central"
+                           GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label text="Iluminación:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <CheckBox fx:id="chkIluminacion" text="Con iluminación"
+                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre sala:" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombreSala" promptText="Ej: Sala Fitness 1"
+                           GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                <Label text="Capacidad:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCapacidadPersonas" promptText="1 a 100"
+                           GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Equipamiento:" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                <CheckBox fx:id="chkEquipamientoExtra" text="Equipamiento extra"
+                          GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="8.0">
+                <Button text="Guardar" onAction="#onGuardar"/>
+                <Button text="Actualizar" onAction="#onActualizar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button text="Limpiar" onAction="#onLimpiar"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, socio, RUT o tipo..."
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Buscar" onAction="#onBuscar"/>
+            </HBox>
+
+            <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120.0"/>
+                    <TableColumn fx:id="colSocio" text="Socio" prefWidth="170.0"/>
+                    <TableColumn fx:id="colDuracion" text="Horas" prefWidth="65.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105.0"/>
+                    <TableColumn fx:id="colCosto" text="Costo" prefWidth="100.0"/>
+                    <TableColumn fx:id="colResumen" text="Resumen" prefWidth="260.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 6 16 10 16;">
+            <Label fx:id="lblEstadoApp" text="Listo"/>
+        </HBox>
+    </bottom>
+</BorderPane>
